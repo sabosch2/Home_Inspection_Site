@@ -1,0 +1,5 @@
+# Old pages removed in the Dec 2026 restructure
+/about.html     /                301
+/about          /                301
+/contact.html   /schedule.html   301
+/contact        /schedule.html   301

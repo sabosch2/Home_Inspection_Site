@@ -94,13 +94,13 @@ h1, h2, h3, h4 {
 }
 
 .logo img {
-  height: 46px;
+  height: 52px;
   width: auto;
 }
 
 @media (max-width: 640px) {
   .logo img {
-    height: 36px;
+    height: 42px;
     max-width: 62vw;
     object-fit: contain;
   }
@@ -166,7 +166,7 @@ h1, h2, h3, h4 {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 3.5rem;
   align-items: center;
 }
@@ -191,11 +191,114 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
-.hero-photo img {
-  width: 100%;
-  height: auto;
+/* Hero photo carousel */
+.hero-carousel {
+  min-width: 0;
+}
+
+.carousel-viewport {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  aspect-ratio: 4 / 5;
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.7s ease;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.slide-a { background: #dfe5eb; }
+.slide-b { background: #c9d2dc; }
+.slide-c { background: #ecd8cf; }
+
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.1rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(22, 40, 60, 0.45);
+}
+
+.carousel-dots button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dots button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transition: background 0.2s ease;
+}
+
+.carousel-dots button[aria-current="true"]::before {
+  background: var(--color-accent);
+}
+
+.carousel-dots button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.hero-caption {
+  margin-top: 1rem;
+  text-align: center;
+  text-wrap: balance;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hero-caption strong {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    transition: none;
+  }
 }
 
 /* Page-top hero variant for interior pages */
@@ -247,6 +350,17 @@ h1, h2, h3, h4 {
   background: rgba(255, 255, 255, 0.08);
 }
 
+.btn-secondary {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: calc(0.8rem - 2px) calc(1.6rem - 2px);
+}
+
+.btn-secondary:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
 /* ---- Sections ---- */
 
 .section {
@@ -270,6 +384,10 @@ h1, h2, h3, h4 {
 
 .section-center {
   text-align: center;
+}
+
+.section-actions {
+  margin-top: 2rem;
 }
 
 .section-center .section-lede {
@@ -394,7 +512,102 @@ h1, h2, h3, h4 {
   margin-bottom: 1.75rem;
 }
 
-/* ---- Contact page ---- */
+/* ---- Bio (home page) ---- */
+
+.bio-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.bio-role {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.bio-text p + p {
+  margin-top: 1rem;
+}
+
+/* ---- Endorsement logo strip ---- */
+
+.logo-strip {
+  padding: 2.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo-row {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem 3rem;
+}
+
+.logo-row img {
+  height: 50px;
+  width: auto;
+}
+
+/* Text stand-in for a credential whose official logo isn't available yet */
+.cred-text {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-primary);
+}
+
+.cred-abbr {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.cred-name {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-muted);
+}
+
+/* ---- Service area band (bottom of home + services) ---- */
+
+.service-area {
+  background: var(--color-bg-alt);
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.service-area h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.service-area p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
+/* ---- Schedule page ---- */
+
+.scheduler iframe {
+  display: block;
+}
+
+.scheduler-fallback {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+/* ---- Contact methods (schedule page) ---- */
 
 .contact-methods {
   display: grid;
@@ -436,7 +649,25 @@ h1, h2, h3, h4 {
   color: var(--color-text-muted);
 }
 
-/* ---- Detail lists (about page) ---- */
+.contact-card {
+  min-width: 0;
+}
+
+.contact-card a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .contact-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .contact-card a {
+    font-size: 1.15rem;
+  }
+}
+
+/* ---- Detail blocks ---- */
 
 .detail-block {
   margin-top: 2rem;
@@ -524,6 +755,11 @@ h1, h2, h3, h4 {
   .footer-contact {
     text-align: left;
   }
+
+  .bio-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
 }
 
 @media (max-width: 640px) {
@@ -576,8 +812,17 @@ h1, h2, h3, h4 {
     justify-content: center;
   }
 
-  .hero-photo img {
+  .hero-carousel {
+    width: 100%;
     max-width: 300px;
     margin: 0 auto;
+  }
+
+  .logo-row {
+    gap: 1.5rem;
+  }
+
+  .logo-row img {
+    height: 44px;
   }
 }
