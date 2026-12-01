@@ -595,10 +595,22 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
+/* When it follows a gray section, keep it white so the two don't blend */
+.section-alt + .service-area {
+  background: var(--color-bg);
+}
+
 /* ---- Schedule page ---- */
 
 .scheduler iframe {
   display: block;
+  height: 580px; /* Spectora's first step is ~480px tall; later steps scroll inside the frame */
+}
+
+@media (max-width: 640px) {
+  .scheduler iframe {
+    height: 640px; /* first step is ~545px tall on phones */
+  }
 }
 
 .scheduler-fallback {
