@@ -36,6 +36,8 @@
 
     <section class="section">
       <div class="container">
+        <div class="inspection-intro">
+          <div class="inspection-text">
         <h2 class="section-title">Standard Home Inspection</h2>
         <p class="section-lede">A comprehensive visual evaluation of the home's structure and major systems for buyers, sellers, and homeowners. The inspection covers:</p>
         <ul class="checklist">
@@ -50,6 +52,29 @@
           <li>Doors, stairs, and railings</li>
           <li>Garage and built-in appliances</li>
         </ul>
+          </div>
+
+          <div class="photo-carousel" aria-roledescription="carousel" aria-label="Photos of Michael inspecting a home">
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                  <img src="images/inspection-furnace.jpg" alt="Michael checking a furnace filter" width="800" height="1200" style="object-position: 50% 8%;">
+                </div>
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                  <img src="images/inspection-deck.jpg" alt="Michael inspecting a deck and screened porch" width="1200" height="800" style="object-position: 70% 50%;" loading="lazy">
+                </div>
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                  <img src="images/inspection-downspout.jpg" alt="Michael checking a downspout extension" width="800" height="1200" style="object-position: 50% 40%;" loading="lazy">
+                </div>
+              </div>
+              <div class="carousel-dots">
+                <button type="button" aria-label="Show photo 1" aria-current="true"></button>
+                <button type="button" aria-label="Show photo 2" aria-current="false"></button>
+                <button type="button" aria-label="Show photo 3" aria-current="false"></button>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div class="detail-block">
           <h2>Radon Testing <span class="tag">Add-on</span></h2>
@@ -117,6 +142,50 @@
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
     });
+
+    // Photo slideshow: advances every 5 seconds, loops seamlessly,
+    // pauses on hover/focus, and stays still for reduced-motion users.
+    (() => {
+      const carousel = document.querySelector('.photo-carousel');
+      if (!carousel) return;
+      const track = carousel.querySelector('.carousel-track');
+      const dots = [...carousel.querySelectorAll('.carousel-dots button')];
+      const count = track.children.length;
+      const clone = track.children[0].cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let index = 0;
+      let timer = null;
+
+      function show(i, animate = true) {
+        index = i;
+        track.style.transition = animate ? '' : 'none';
+        track.style.transform = `translateX(-${index * 100}%)`;
+        if (!animate) track.offsetWidth; // apply the jump before re-enabling transitions
+        dots.forEach((dot, d) => dot.setAttribute('aria-current', d === index % count ? 'true' : 'false'));
+      }
+
+      track.addEventListener('transitionend', () => {
+        if (index === count) show(0, false);
+      });
+
+      function stop() { clearInterval(timer); timer = null; }
+      function start() {
+        if (reduceMotion) return;
+        stop();
+        timer = setInterval(() => show(index + 1), 5000);
+      }
+
+      dots.forEach((dot, d) => dot.addEventListener('click', () => { show(d, !reduceMotion); start(); }));
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('mouseleave', start);
+      carousel.addEventListener('focusin', stop);
+      carousel.addEventListener('focusout', start);
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+      start();
+    })();
   </script>
 </body>
 </html>

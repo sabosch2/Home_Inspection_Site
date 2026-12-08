@@ -191,90 +191,16 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
-/* Hero photo carousel */
-.hero-carousel {
+/* Hero photo */
+.hero-photo {
   min-width: 0;
 }
 
-.carousel-viewport {
-  position: relative;
-  overflow: hidden;
+.hero-photo img {
+  width: 100%;
+  height: auto;
   border-radius: var(--radius);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  aspect-ratio: 4 / 5;
-}
-
-.carousel-track {
-  display: flex;
-  height: 100%;
-  transition: transform 0.7s ease;
-}
-
-.carousel-slide {
-  flex: 0 0 100%;
-  height: 100%;
-}
-
-.carousel-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.slide-placeholder {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 5rem;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.slide-a { background: #dfe5eb; }
-.slide-b { background: #c9d2dc; }
-.slide-c { background: #ecd8cf; }
-
-.carousel-dots {
-  position: absolute;
-  left: 50%;
-  bottom: 0.75rem;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 0.1rem;
-  padding: 0 0.35rem;
-  border-radius: 999px;
-  background: rgba(22, 40, 60, 0.45);
-}
-
-.carousel-dots button {
-  width: 28px;
-  height: 28px;
-  border: none;
-  background: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.carousel-dots button::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
-  transition: background 0.2s ease;
-}
-
-.carousel-dots button[aria-current="true"]::before {
-  background: var(--color-accent);
-}
-
-.carousel-dots button:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-  border-radius: 50%;
 }
 
 .hero-caption {
@@ -293,12 +219,6 @@ h1, h2, h3, h4 {
   color: #ffffff;
   font-size: 1.05rem;
   font-weight: 600;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel-track {
-    transition: none;
-  }
 }
 
 /* Page-top hero variant for interior pages */
@@ -510,6 +430,105 @@ h1, h2, h3, h4 {
 .cta-band p {
   color: rgba(255, 255, 255, 0.8);
   margin-bottom: 1.75rem;
+}
+
+/* ---- Services: checklist + photo slideshow ---- */
+
+.inspection-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.photo-carousel {
+  min-width: 0;
+}
+
+.carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(22, 40, 60, 0.18);
+  aspect-ratio: 4 / 5;
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.7s ease;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.1rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(22, 40, 60, 0.45);
+}
+
+.carousel-dots button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dots button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transition: background 0.2s ease;
+}
+
+.carousel-dots button[aria-current="true"]::before {
+  background: var(--color-accent);
+}
+
+.carousel-dots button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .inspection-intro {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .photo-carousel {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto; /* centered when it wraps below the text */
+  }
 }
 
 /* ---- Bio (home page) ---- */
@@ -839,7 +858,7 @@ h1, h2, h3, h4 {
     justify-content: center;
   }
 
-  .hero-carousel {
+  .hero-photo {
     width: 100%;
     max-width: 300px;
     margin: 0 auto;

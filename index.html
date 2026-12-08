@@ -39,27 +39,8 @@
           </div>
         </div>
 
-        <div class="hero-carousel" aria-roledescription="carousel" aria-label="Photos">
-          <div class="carousel-viewport">
-            <div class="carousel-track">
-              <!-- Placeholder slides: replace each .slide-placeholder div with
-                   <img src="images/hero-1.jpg" alt="..."> when the photos are ready. -->
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-                <div class="slide-placeholder slide-a">A</div>
-              </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-                <div class="slide-placeholder slide-b">B</div>
-              </div>
-              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-                <div class="slide-placeholder slide-c">C</div>
-              </div>
-            </div>
-            <div class="carousel-dots">
-              <button type="button" aria-label="Show photo 1" aria-current="true"></button>
-              <button type="button" aria-label="Show photo 2" aria-current="false"></button>
-              <button type="button" aria-label="Show photo 3" aria-current="false"></button>
-            </div>
-          </div>
+        <div class="hero-photo">
+          <img src="images/michael-bosch.jpg" alt="Michael Bosch, owner and inspector, Bosch Home Inspections" width="800" height="1200">
           <div class="hero-caption">
             <strong>Michael Bosch</strong>
             <span>Virginia License #: TBD</span>
@@ -168,54 +149,6 @@
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
     });
-
-    // Hero photo carousel: slides every 5 seconds, loops seamlessly,
-    // pauses on hover/focus, and stays still for reduced-motion users.
-    (() => {
-      const carousel = document.querySelector('.hero-carousel');
-      if (!carousel) return;
-      const track = carousel.querySelector('.carousel-track');
-      const dots = [...carousel.querySelectorAll('.carousel-dots button')];
-      const count = track.children.length;
-      const clone = track.children[0].cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      track.appendChild(clone);
-
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let index = 0;
-      let timer = null;
-
-      function show(i, animate = true) {
-        index = i;
-        if (animate) {
-          track.style.transition = '';
-        } else {
-          track.style.transition = 'none';
-        }
-        track.style.transform = `translateX(-${index * 100}%)`;
-        if (!animate) track.offsetWidth; // apply the jump before re-enabling transitions
-        dots.forEach((dot, d) => dot.setAttribute('aria-current', d === index % count ? 'true' : 'false'));
-      }
-
-      track.addEventListener('transitionend', () => {
-        if (index === count) show(0, false);
-      });
-
-      function stop() { clearInterval(timer); timer = null; }
-      function start() {
-        if (reduceMotion) return;
-        stop();
-        timer = setInterval(() => show(index + 1), 5000);
-      }
-
-      dots.forEach((dot, d) => dot.addEventListener('click', () => { show(d, !reduceMotion); start(); }));
-      carousel.addEventListener('mouseenter', stop);
-      carousel.addEventListener('mouseleave', start);
-      carousel.addEventListener('focusin', stop);
-      carousel.addEventListener('focusout', start);
-      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-      start();
-    })();
   </script>
 </body>
 </html>
