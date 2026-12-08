@@ -1,3 +1,11 @@
+# Send the misspelled domain and Netlify's default address to the real domain.
+# (Netlify domain aliases don't redirect on their own; the ! forces it.)
+https://boschhomeinspection.com/*           https://boschhomeinspections.com/:splat   301!
+https://www.boschhomeinspection.com/*       https://boschhomeinspections.com/:splat   301!
+http://boschhomeinspection.com/*            https://boschhomeinspections.com/:splat   301!
+http://www.boschhomeinspection.com/*        https://boschhomeinspections.com/:splat   301!
+https://ornate-medovik-027015.netlify.app/* https://boschhomeinspections.com/:splat   301!
+
 # Old pages removed in the Dec 2026 restructure
 /about.html     /                301
 /about          /                301
